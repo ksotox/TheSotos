@@ -1,0 +1,31 @@
+{
+  "name": "usvi-honeymoon-interactive-guide",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "validate:data": "tsx scripts/validate-data.ts",
+    "refresh:flights": "tsx scripts/refresh-flight-prices.ts",
+    "quality": "npm run validate:data && npm run test && npm run build"
+  },
+  "dependencies": {
+    "astro": "^7.1.3",
+    "chart.js": "^4.5.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.9",
+    "@types/node": "^22.23.1",
+    "tsx": "^4.22.5",
+    "typescript": "^6.0.2",
+    "vitest": "^4.1.10"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
