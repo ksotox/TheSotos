@@ -1,0 +1,21 @@
+---
+import trip from "../data/trip.json";
+---
+<div class="grid grid-4" aria-label="Trip summary">
+  <div class="stat">
+    <span class="stat-label">Dates</span>
+    <span class="stat-value">Dec 20–25, 2026</span>
+  </div>
+  <div class="stat">
+    <span class="stat-label">Travelers</span>
+    <span class="stat-value">{trip.travelers} adults</span>
+  </div>
+  <div class="stat">
+    <span class="stat-label">Route</span>
+    <span class="stat-value">{trip.originAirport.iata} → {trip.primaryArrivalAirport.iata}</span>
+  </div>
+  <div class="stat">
+    <span class="stat-label">Length</span>
+    <span class="stat-value">{trip.nights} nights</span>
+  </div>
+</div>

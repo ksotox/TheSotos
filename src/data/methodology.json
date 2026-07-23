@@ -1,0 +1,19 @@
+{
+  "researchDate": "2026-07-22",
+  "rules": [
+    "Every displayed price must include a source type, checked date and quality label.",
+    "Monthly averages must never be presented as exact Christmas-week quotes.",
+    "Planning scenarios must be visually separated from observed and live data.",
+    "Bundle recommendations require complete comparable totals.",
+    "A car recommendation must show the cost assumptions that produced it.",
+    "No API key may be exposed in browser-delivered JavaScript."
+  ],
+  "qualityLabels": {
+    "live": "Returned by a live pricing API during the current session.",
+    "indicative": "Cached exploratory price that may be up to several days old.",
+    "dated-route-observation": "Observed during research but not guaranteed for the requested dates.",
+    "dated-nearby-date-observation": "Observed for nearby dates and used only as context.",
+    "planning-scenario": "Synthetic test data for interface behavior; not a market quote.",
+    "user-entered": "Provided by the traveler from a current booking page or package quote."
+  }
+}

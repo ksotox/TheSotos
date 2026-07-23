@@ -1,0 +1,85 @@
+---
+import type { FarePoint } from "../lib/types";
+import { classifyFarePoints, findExtremes } from "../lib/fare-analysis";
+import { formatMoney } from "../lib/money";
+
+interface Props {
+  points: FarePoint[];
+  travelers?: number;
+}
+const { points, travelers = 2 } = Astro.props;
+const classified = classifyFarePoints(points);
+const extremes = findExtremes(points);
+const departureDates = [...new Set(classified.map((point) => point.departure))].sort();
+const returnDates = [...new Set(classified.map((point) => point.return))].sort();
+const lookup = new Map(classified.map((point) => [`${point.departure}|${point.return}`, point]));
+const shortDate = (iso: string) => new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" }).format(new Date(`${iso}T12:00:00`));
+---
+<div class="notice" data-tone="danger">
+  <strong>Demonstration matrix—not live airfare</strong>
+  These figures exist only to test the heatmap, filters and recommendation logic. Replace them with indicative or live snapshots before using the labels for a booking decision.
+</div>
+
+<div class="grid grid-2" style="margin-top:18px">
+  <div class="card">
+    <span class="stat-label">Lowest scenario cell</span>
+    <span class="stat-value">
+      {extremes.cheapest ? `${shortDate(extremes.cheapest.departure)}–${shortDate(extremes.cheapest.return)} · ${formatMoney(extremes.cheapest.pricePerPerson)} pp` : "No data"}
+    </span>
+  </div>
+  <div class="card">
+    <span class="stat-label">Highest scenario cell</span>
+    <span class="stat-value">
+      {extremes.mostExpensive ? `${shortDate(extremes.mostExpensive.departure)}–${shortDate(extremes.mostExpensive.return)} · ${formatMoney(extremes.mostExpensive.pricePerPerson)} pp` : "No data"}
+    </span>
+  </div>
+</div>
+
+<div class="fare-legend" aria-label="Fare classification legend">
+  <span><i class="lower"></i> Lower than matrix median</span>
+  <span><i class="typical"></i> Near matrix median</span>
+  <span><i class="higher"></i> Higher than matrix median</span>
+</div>
+
+<div class="table-wrap">
+  <table class="fare-grid">
+    <thead>
+      <tr>
+        <th>Depart ↓ / Return →</th>
+        {returnDates.map((returnDate) => <th>{shortDate(returnDate)}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {departureDates.map((departure) => (
+        <tr>
+          <th>{shortDate(departure)}</th>
+          {returnDates.map((returnDate) => {
+            const point = lookup.get(`${departure}|${returnDate}`);
+            return (
+              <td
+                class={point?.classification ?? "insufficient"}
+                title={point ? `${point.nights} nights; planning scenario only` : "No comparable trip"}
+              >
+                {point?.pricePerPerson
+                  ? <><strong>{formatMoney(point.pricePerPerson)}</strong><br /><small>{formatMoney(point.pricePerPerson * travelers)} for {travelers}</small></>
+                  : "—"}
+              </td>
+            );
+          })}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .fare-legend { display:flex; flex-wrap:wrap; gap:16px; margin:16px 0 10px; color:var(--muted); font-size:.85rem; }
+  .fare-legend span { display:flex; align-items:center; gap:7px; }
+  .fare-legend i { width:14px; height:14px; border-radius:4px; display:inline-block; }
+  .fare-legend .lower, .fare-grid td.lower { background:#dff4e9; }
+  .fare-legend .typical, .fare-grid td.typical { background:#fff1cf; }
+  .fare-legend .higher, .fare-grid td.higher { background:#ffe1e1; }
+  .fare-grid td { min-width:125px; text-align:center; }
+  .fare-grid td.insufficient { background:#f2f3f3; color:var(--muted); }
+  .fare-grid td strong { font-size:1rem; }
+</style>

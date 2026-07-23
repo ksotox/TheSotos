@@ -1,0 +1,71 @@
+{
+  "researchDate": "2026-07-22",
+  "driveSide": "left",
+  "notes": [
+    "Most vehicles retain a left-side steering wheel.",
+    "Roads can be steep, narrow and winding.",
+    "Confirm whether a St. Thomas rental may be taken to St. John before booking."
+  ],
+  "ferries": [
+    {
+      "route": "Red Hook to Cruz Bay",
+      "adultOneWay": 8.15,
+      "luggagePerItem": 4,
+      "crossingMinutes": [
+        15,
+        20
+      ]
+    },
+    {
+      "route": "Crown Bay to Cruz Bay",
+      "adultOneWay": 20,
+      "luggagePerItem": 5
+    },
+    {
+      "route": "St. Thomas to St. Croix",
+      "adultOneWay": 60,
+      "crossingMinutes": [
+        110,
+        130
+      ]
+    },
+    {
+      "route": "St. Thomas to St. John car ferry",
+      "vehicleOneWay": 50,
+      "vehicleRoundTrip": 65,
+      "portUseFee": 3
+    }
+  ],
+  "rentalPlanning": {
+    "compactFiveDays": [
+      450,
+      750
+    ],
+    "holidaySuvFiveDays": [
+      650,
+      900
+    ],
+    "stThomasPlusCarFerry": [
+      725,
+      1000
+    ],
+    "twoToThreeDays": [
+      300,
+      550
+    ]
+  },
+  "taxiExamplesPerPerson": [
+    {
+      "route": "Airport to Charlotte Amalie",
+      "amount": 9
+    },
+    {
+      "route": "Airport to Red Hook",
+      "amount": 17
+    },
+    {
+      "route": "Airport to East End",
+      "amount": 18
+    }
+  ]
+}

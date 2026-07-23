@@ -1,0 +1,90 @@
+---
+import GuideLayout from "../layouts/GuideLayout.astro";
+import TripOverview from "../components/TripOverview.astro";
+import FlightDateGrid from "../components/FlightDateGrid.astro";
+import FareTrendChart from "../components/FareTrendChart.astro";
+import SourceFreshness from "../components/SourceFreshness.astro";
+import flightData from "../data/flight-snapshots.json";
+import trip from "../data/trip.json";
+import { buildSkyscannerSearchUrl, buildGoogleFlightsUrl } from "../lib/skyscanner-links";
+
+const requestedSkyscanner = buildSkyscannerSearchUrl("CMH", "STT", trip.checkIn, trip.checkOut, trip.travelers);
+const requestedGoogle = buildGoogleFlightsUrl("CMH", "STT", trip.checkIn, trip.checkOut);
+const requestedReturnPoints = flightData.scenarioMatrix
+  .filter((point) => point.departure === trip.checkIn)
+  .sort((a, b) => a.return.localeCompare(b.return))
+  .map((point) => ({
+    label: new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" }).format(new Date(`${point.return}T12:00:00`)),
+    value: point.pricePerPerson
+  }));
+---
+<GuideLayout title="Flights | USVI Honeymoon Planner" description="Flexible-date flight tools and Skyscanner architecture." active="flights">
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">CMH → STT</span>
+      <h1>Flight search, price trends and flexible dates</h1>
+      <p class="lede">Use indicative data to explore the month, then confirm a shortlisted itinerary through a live search. The checked-in scenario matrix below is intentionally labeled and must be replaced before real purchasing decisions.</p>
+      <div class="button-row">
+        <a class="button" href={requestedSkyscanner} target="_blank" rel="noopener noreferrer">Search requested dates on Skyscanner</a>
+        <a class="button secondary" href={requestedGoogle} target="_blank" rel="noopener noreferrer">Cross-check on Google Flights</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container"><TripOverview /></div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">Observed context</span><h2>What the source guide supports</h2></div>
+        <SourceFreshness date={flightData.researchDate} quality="snapshot" />
+      </div>
+      <div class="grid grid-3">
+        {flightData.observations.map((item) => (
+          <article class="card">
+            <h3>{item.label}</h3>
+            <p class="stat-value">
+              {"amount" in item ? `$${item.amount}` : `$${item.range[0]}–$${item.range[1]}`}
+            </p>
+            <p>{item.basis}. This observation is contextual and not a guaranteed quote for December 20–25.</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">Flexible-date engine</span><h2>Cheap vs. expensive date combinations</h2></div>
+        <SourceFreshness date="UI demo" quality="scenario" label="Scenario data" />
+      </div>
+      <FlightDateGrid points={flightData.scenarioMatrix} travelers={trip.travelers} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">Return-date trend</span><h2>Keeping the December 20 departure</h2></div>
+        <p>The production version will chart indicative or live snapshots; this preview charts only the labeled scenario matrix.</p>
+      </div>
+      <FareTrendChart points={requestedReturnPoints} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid grid-2">
+      <article class="card">
+        <h3>Indicative-pricing mode</h3>
+        <p>Use for broad date exploration. Store the returned lowest-seen price, query dates, currency, timestamp and indicative quality label. Never call it live.</p>
+      </article>
+      <article class="card">
+        <h3>Live-pricing mode</h3>
+        <p>Create and poll a live search session only after the traveler selects dates. Keep the API key in GitHub Actions or a server-side function, never in browser code.</p>
+      </article>
+    </div>
+  </section>
+</GuideLayout>

@@ -1,0 +1,64 @@
+---
+import GuideLayout from "../layouts/GuideLayout.astro";
+import CarRentalAdvisor from "../components/CarRentalAdvisor.astro";
+import transport from "../data/transport.json";
+---
+<GuideLayout title="Transportation | USVI Honeymoon Planner" description="Ferries, taxis and car-rental decision tools." active="transportation">
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Taxi · ferry · rental</span>
+      <h1>Choose transportation by location and itinerary</h1>
+      <p class="lede">A rental is not automatically necessary. Compare the complete cost and practicality for the island, lodging area, excursion plan and driving comfort.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="notice" data-tone="info">
+        <strong>Driving context</strong>
+        USVI traffic drives on the {transport.driveSide}. Roads can be steep, narrow and winding, while many vehicles retain a left-side steering wheel.
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid grid-2">
+      <CarRentalAdvisor />
+      <article class="card">
+        <h3>Five-day rental planning ranges</h3>
+        <div class="table-wrap">
+          <table>
+            <tbody>
+              <tr><th>Compact car</th><td>${transport.rentalPlanning.compactFiveDays[0]}–${transport.rentalPlanning.compactFiveDays[1]}</td></tr>
+              <tr><th>Holiday SUV or Jeep</th><td>${transport.rentalPlanning.holidaySuvFiveDays[0]}–${transport.rentalPlanning.holidaySuvFiveDays[1]}</td></tr>
+              <tr><th>St. Thomas car + ferry</th><td>${transport.rentalPlanning.stThomasPlusCarFerry[0]}–${transport.rentalPlanning.stThomasPlusCarFerry[1]}</td></tr>
+              <tr><th>Two to three rental days</th><td>${transport.rentalPlanning.twoToThreeDays[0]}–${transport.rentalPlanning.twoToThreeDays[1]}</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Include fuel, parking, coverage, additional drivers and ferry restrictions.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><div><span class="eyebrow">Published planning data</span><h2>Passenger and car ferries</h2></div></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Route</th><th>Passenger fare</th><th>Vehicle fare</th><th>Notes</th></tr></thead>
+          <tbody>
+            {transport.ferries.map((ferry) => (
+              <tr>
+                <td>{ferry.route}</td>
+                <td>{"adultOneWay" in ferry ? `$${ferry.adultOneWay} one way` : "—"}</td>
+                <td>{"vehicleOneWay" in ferry ? `$${ferry.vehicleOneWay} one way / $${ferry.vehicleRoundTrip} round trip` : "—"}</td>
+                <td>{"luggagePerItem" in ferry ? `Luggage about $${ferry.luggagePerItem} per item.` : "Loading is not guaranteed for a specific departure."}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</GuideLayout>

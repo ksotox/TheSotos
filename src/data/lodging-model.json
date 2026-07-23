@@ -1,0 +1,69 @@
+{
+  "researchDate": "2026-07-22",
+  "taxRate": 0.125,
+  "planningBands": [
+    {
+      "id": "value",
+      "label": "Value-conscious",
+      "nightly": [
+        275,
+        425
+      ],
+      "fiveNightAllIn": [
+        1550,
+        2600
+      ]
+    },
+    {
+      "id": "comfortable",
+      "label": "Comfortable mid-range",
+      "nightly": [
+        450,
+        850
+      ],
+      "fiveNightAllIn": [
+        2700,
+        5200
+      ]
+    },
+    {
+      "id": "luxury",
+      "label": "Luxury or peak-week villa",
+      "nightly": [
+        900,
+        2000
+      ],
+      "fiveNightAllIn": [
+        5500,
+        12000
+      ]
+    }
+  ],
+  "comparisonDefaults": {
+    "allInclusive": {
+      "room": 5400,
+      "meals": 0,
+      "drinks": 0,
+      "activities": 300,
+      "transport": 500,
+      "fees": 500
+    },
+    "hotel": {
+      "room": 3800,
+      "meals": 1300,
+      "drinks": 350,
+      "activities": 800,
+      "transport": 650,
+      "fees": 500
+    },
+    "villa": {
+      "room": 4200,
+      "meals": 900,
+      "drinks": 250,
+      "activities": 800,
+      "transport": 850,
+      "fees": 700
+    }
+  },
+  "warning": "All-inclusive availability in USVI is limited and package inclusions vary. Compare the complete checkout total and included benefits rather than the label alone."
+}

@@ -1,0 +1,59 @@
+{
+  "researchDate": "2026-07-22",
+  "items": [
+    {
+      "name": "Virgin Islands National Park general entrance",
+      "low": 0,
+      "high": 0,
+      "unit": "person"
+    },
+    {
+      "name": "Trunk Bay amenity fee",
+      "low": 5,
+      "high": 5,
+      "unit": "adult"
+    },
+    {
+      "name": "Kayak or paddleboard rental",
+      "low": 75,
+      "high": 75,
+      "unit": "day"
+    },
+    {
+      "name": "Guided kayak, hike and snorkel",
+      "low": 99,
+      "high": 150,
+      "unit": "person"
+    },
+    {
+      "name": "Group snorkeling or beach catamaran",
+      "low": 150,
+      "high": 170,
+      "unit": "person"
+    },
+    {
+      "name": "Sunset sail",
+      "low": 95,
+      "high": 140,
+      "unit": "person"
+    },
+    {
+      "name": "Full-day small-group sail and snorkel",
+      "low": 245,
+      "high": 245,
+      "unit": "person"
+    },
+    {
+      "name": "Certified two-tank scuba dive",
+      "low": 145,
+      "high": 155,
+      "unit": "person"
+    },
+    {
+      "name": "Private boat trip",
+      "low": 900,
+      "high": 1650,
+      "unit": "group"
+    }
+  ]
+}

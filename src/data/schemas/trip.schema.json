@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Trip configuration",
+  "type": "object",
+  "required": [
+    "travelers",
+    "checkIn",
+    "checkOut",
+    "nights",
+    "originAirport",
+    "primaryArrivalAirport"
+  ],
+  "properties": {
+    "travelers": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "checkIn": {
+      "type": "string",
+      "format": "date"
+    },
+    "checkOut": {
+      "type": "string",
+      "format": "date"
+    },
+    "nights": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "originAirport": {
+      "type": "object"
+    },
+    "primaryArrivalAirport": {
+      "type": "object"
+    }
+  }
+}

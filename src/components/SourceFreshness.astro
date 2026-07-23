@@ -1,0 +1,19 @@
+---
+interface Props {
+  date: string;
+  quality?: "live" | "indicative" | "scenario" | "snapshot";
+  label?: string;
+}
+const { date, quality = "snapshot", label } = Astro.props;
+const className = quality === "scenario" ? "scenario" : quality;
+const text =
+  label ??
+  (quality === "live"
+    ? "Live quote"
+    : quality === "indicative"
+      ? "Indicative price"
+      : quality === "scenario"
+        ? "Planning scenario"
+        : "Dated snapshot");
+---
+<span class={`pill ${className}`}>{text} · {date}</span>

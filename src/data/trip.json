@@ -1,0 +1,25 @@
+{
+  "title": "U.S. Virgin Islands Honeymoon",
+  "travelers": 2,
+  "departureMarket": "Columbus, Ohio",
+  "originAirport": {
+    "iata": "CMH",
+    "name": "John Glenn Columbus International Airport"
+  },
+  "primaryArrivalAirport": {
+    "iata": "STT",
+    "name": "Cyril E. King Airport, St. Thomas"
+  },
+  "checkIn": "2026-12-20",
+  "checkOut": "2026-12-25",
+  "nights": 5,
+  "calendarDays": 6,
+  "priceResearchDate": "2026-07-22",
+  "searchWindow": {
+    "departureStart": "2026-12-17",
+    "departureEnd": "2026-12-23",
+    "returnStart": "2026-12-24",
+    "returnEnd": "2026-12-29"
+  },
+  "priceNotice": "Prices are planning estimates or dated snapshots unless explicitly labeled as a live quote. Christmas week is peak season and minimum stays can override nightly-rate comparisons."
+}

@@ -1,0 +1,398 @@
+{
+  "route": {
+    "origin": "CMH",
+    "destination": "STT",
+    "travelers": 2,
+    "cabinClass": "economy"
+  },
+  "researchDate": "2026-07-22",
+  "exactDateAvailability": "Exact December 20–25, 2026 pricing was not consistently exposed through indexed metasearch pages during source-guide research.",
+  "observations": [
+    {
+      "label": "Broad nonholiday route deals",
+      "range": [
+        273,
+        375
+      ],
+      "basis": "per-person round trip",
+      "quality": "dated-route-observation",
+      "checkedAt": "2026-07-22"
+    },
+    {
+      "label": "Nearby date pair: December 15–20, 2026",
+      "amount": 340,
+      "basis": "per-person round trip",
+      "quality": "dated-nearby-date-observation",
+      "checkedAt": "2026-07-22"
+    },
+    {
+      "label": "December 16 one-way observation",
+      "amount": 343,
+      "basis": "per-person one way",
+      "quality": "dated-nearby-date-observation",
+      "checkedAt": "2026-07-22"
+    }
+  ],
+  "holidayPlanningBands": [
+    {
+      "label": "Strong holiday fare",
+      "perPerson": [
+        650,
+        800
+      ],
+      "twoTravelers": [
+        1300,
+        1600
+      ]
+    },
+    {
+      "label": "Typical planning band",
+      "perPerson": [
+        800,
+        1100
+      ],
+      "twoTravelers": [
+        1600,
+        2200
+      ]
+    },
+    {
+      "label": "Limited inventory or premium timing",
+      "perPerson": [
+        1100,
+        1500
+      ],
+      "twoTravelers": [
+        2200,
+        3000
+      ]
+    }
+  ],
+  "scenarioNotice": "The matrix below is generated solely to exercise the user interface and decision logic. It is not observed airfare and must not be described as current, live or bookable.",
+  "scenarioMatrix": [
+    {
+      "departure": "2026-12-17",
+      "return": "2026-12-24",
+      "nights": 7,
+      "pricePerPerson": 881,
+      "currency": "USD",
+      "quality": "planning-scenario",
+      "isRequestedDates": false
+    },
+    {
+      "departure": "2026-12-17",
+      "return": "2026-12-25",
+      "nights": 8,
+      "pricePerPerson": 799,
+      "currency": "USD",
+      "quality": "planning-scenario",
+      "isRequestedDates": false
+    },
+    {
+      "departure": "2026-12-17",
+      "return": "2026-12-26",
+      "nights": 9,
+      "pricePerPerson": 892,
+      "currency": "USD",
+      "quality": "planning-scenario",
+      "isRequestedDates": false
+    },
+    {
+      "departure": "2026-12-17",
+      "return": "2026-12-27",
+      "nights": 10,
+      "pricePerPerson": 965,
+      "currency": "USD",
+      "quality": "planning-scenario",
+      "isRequestedDates": false
+    },
+    {
+      "departure": "2026-12-17",
+      "return": "2026-12-28",
+      "nights": 11,
+      "pricePerPerson": 893,
+      "currency": "USD",
+      "quality": "planning-scenario",
+      "isRequestedDates": false
+    },
+    {
+      "departure": "2026-12-17",
+      "return": "2026-12-29",
+      "nights": 12,
+      "pricePerPerson": 856,
+      "currency": "USD",
+      "quality": "planning-scenario",
+      "isRequestedDates": false
+    },
+    {
+      "departure": "2026-12-18",
+      "return": "2026-12-24",
+      "nights": 6,
+      "pricePerPerson": 913,
+      "currency": "USD",
+      "quality": "planning-scenario",
+      "isRequestedDates": false
+    },
+    {
+      "departure": "2026-12-18",
+      "return": "2026-12-25",
+      "nights": 7,
+      "pricePerPerson": 831,
+      "currency": "USD",
+      "quality": "planning-scenario",
+      "isRequestedDates": false
+    },
+    {
+      "departure": "2026-12-18",
+      "return": "2026-12-26",
+      "nights": 8,
+      "pricePerPerson": 924,
+      "currency": "USD",
+      "quality": "planning-scenario",
+      "isRequestedDates": false
+    },
+    {
+      "departure": "2026-12-18",
+      "return": "2026-12-27",
+      "nights": 9,
+      "pricePerPerson": 997,
+      "currency": "USD",
+      "quality": "planning-scenario",
+      "isRequestedDates": false
+    },
+    {
+      "departure": "2026-12-18",
+      "return": "2026-12-28",
+      "nights": 10,
+      "pricePerPerson": 925,
+      "currency": "USD",
+      "quality": "planning-scenario",
+      "isRequestedDates": false
+    },
+    {
+      "departure": "2026-12-18",
+      "return": "2026-12-29",
+      "nights": 11,
+      "pricePerPerson": 888,
+      "currency": "USD",
+      "quality": "planning-scenario",
+      "isRequestedDates": false
+    },
+    {
+      "departure": "2026-12-19",
+      "return": "2026-12-24",
+      "nights": 5,
+      "pricePerPerson": 940,
+      "currency": "USD",
+      "quality": "planning-scenario",
+      "isRequestedDates": false
+    },
+    {
+      "departure": "2026-12-19",
+      "return": "2026-12-25",
+      "nights": 6,
+      "pricePerPerson": 858,
+      "currency": "USD",
+      "quality": "planning-scenario",
+      "isRequestedDates": false
+    },
+    {
+      "departure": "2026-12-19",
+      "return": "2026-12-26",
+      "nights": 7,
+      "pricePerPerson": 951,
+      "currency": "USD",
+      "quality": "planning-scenario",
+      "isRequestedDates": false
+    },
+    {
+      "departure": "2026-12-19",
+      "return": "2026-12-27",
+      "nights": 8,
+      "pricePerPerson": 1024,
+      "currency": "USD",
+      "quality": "planning-scenario",
+      "isRequestedDates": false
+    },
+    {
+      "departure": "2026-12-19",
+      "return": "2026-12-28",
+      "nights": 9,
+      "pricePerPerson": 952,
+      "currency": "USD",
+      "quality": "planning-scenario",
+      "isRequestedDates": false
+    },
+    {
+      "departure": "2026-12-19",
+      "return": "2026-12-29",
+      "nights": 10,
+      "pricePerPerson": 915,
+      "currency": "USD",
+      "quality": "planning-scenario",
+      "isRequestedDates": false
+    },
+    {
+      "departure": "2026-12-20",
+      "return": "2026-12-24",
+      "nights": 4,
+      "pricePerPerson": 982,
+      "currency": "USD",
+      "quality": "planning-scenario",
+      "isRequestedDates": false
+    },
+    {
+      "departure": "2026-12-20",
+      "return": "2026-12-25",
+      "nights": 5,
+      "pricePerPerson": 900,
+      "currency": "USD",
+      "quality": "planning-scenario",
+      "isRequestedDates": true
+    },
+    {
+      "departure": "2026-12-20",
+      "return": "2026-12-26",
+      "nights": 6,
+      "pricePerPerson": 993,
+      "currency": "USD",
+      "quality": "planning-scenario",
+      "isRequestedDates": false
+    },
+    {
+      "departure": "2026-12-20",
+      "return": "2026-12-27",
+      "nights": 7,
+      "pricePerPerson": 1066,
+      "currency": "USD",
+      "quality": "planning-scenario",
+      "isRequestedDates": false
+    },
+    {
+      "departure": "2026-12-20",
+      "return": "2026-12-28",
+      "nights": 8,
+      "pricePerPerson": 994,
+      "currency": "USD",
+      "quality": "planning-scenario",
+      "isRequestedDates": false
+    },
+    {
+      "departure": "2026-12-20",
+      "return": "2026-12-29",
+      "nights": 9,
+      "pricePerPerson": 957,
+      "currency": "USD",
+      "quality": "planning-scenario",
+      "isRequestedDates": false
+    },
+    {
+      "departure": "2026-12-21",
+      "return": "2026-12-25",
+      "nights": 4,
+      "pricePerPerson": 927,
+      "currency": "USD",
+      "quality": "planning-scenario",
+      "isRequestedDates": false
+    },
+    {
+      "departure": "2026-12-21",
+      "return": "2026-12-26",
+      "nights": 5,
+      "pricePerPerson": 1020,
+      "currency": "USD",
+      "quality": "planning-scenario",
+      "isRequestedDates": false
+    },
+    {
+      "departure": "2026-12-21",
+      "return": "2026-12-27",
+      "nights": 6,
+      "pricePerPerson": 1093,
+      "currency": "USD",
+      "quality": "planning-scenario",
+      "isRequestedDates": false
+    },
+    {
+      "departure": "2026-12-21",
+      "return": "2026-12-28",
+      "nights": 7,
+      "pricePerPerson": 1021,
+      "currency": "USD",
+      "quality": "planning-scenario",
+      "isRequestedDates": false
+    },
+    {
+      "departure": "2026-12-21",
+      "return": "2026-12-29",
+      "nights": 8,
+      "pricePerPerson": 984,
+      "currency": "USD",
+      "quality": "planning-scenario",
+      "isRequestedDates": false
+    },
+    {
+      "departure": "2026-12-22",
+      "return": "2026-12-26",
+      "nights": 4,
+      "pricePerPerson": 1047,
+      "currency": "USD",
+      "quality": "planning-scenario",
+      "isRequestedDates": false
+    },
+    {
+      "departure": "2026-12-22",
+      "return": "2026-12-27",
+      "nights": 5,
+      "pricePerPerson": 1120,
+      "currency": "USD",
+      "quality": "planning-scenario",
+      "isRequestedDates": false
+    },
+    {
+      "departure": "2026-12-22",
+      "return": "2026-12-28",
+      "nights": 6,
+      "pricePerPerson": 1048,
+      "currency": "USD",
+      "quality": "planning-scenario",
+      "isRequestedDates": false
+    },
+    {
+      "departure": "2026-12-22",
+      "return": "2026-12-29",
+      "nights": 7,
+      "pricePerPerson": 1011,
+      "currency": "USD",
+      "quality": "planning-scenario",
+      "isRequestedDates": false
+    },
+    {
+      "departure": "2026-12-23",
+      "return": "2026-12-27",
+      "nights": 4,
+      "pricePerPerson": 1167,
+      "currency": "USD",
+      "quality": "planning-scenario",
+      "isRequestedDates": false
+    },
+    {
+      "departure": "2026-12-23",
+      "return": "2026-12-28",
+      "nights": 5,
+      "pricePerPerson": 1095,
+      "currency": "USD",
+      "quality": "planning-scenario",
+      "isRequestedDates": false
+    },
+    {
+      "departure": "2026-12-23",
+      "return": "2026-12-29",
+      "nights": 6,
+      "pricePerPerson": 1058,
+      "currency": "USD",
+      "quality": "planning-scenario",
+      "isRequestedDates": false
+    }
+  ]
+}

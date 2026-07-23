@@ -1,0 +1,50 @@
+---
+import "../styles/global.css";
+interface Props {
+  title: string;
+  description: string;
+  active?: string;
+}
+const { title, description, active = "" } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const navItems = [
+  ["overview", "Overview", ""],
+  ["flights", "Flights", "flights/"],
+  ["lodging", "Lodging & bundles", "lodging/"],
+  ["transportation", "Transportation", "transportation/"],
+  ["budget", "Budget", "budget/"],
+  ["methodology", "Methodology", "methodology/"]
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#123b46" />
+    <link rel="manifest" href={`${base}manifest.webmanifest`} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href={base}>
+          <span class="brand-mark" aria-hidden="true">VI</span>
+          <span>Honeymoon Planner</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          {navItems.map(([id, label, path]) => (
+            <a href={`${base}${path}`} aria-current={active === id ? "page" : undefined}>{label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main><slot /></main>
+    <footer class="footer">
+      <div class="container">
+        <p>Planning tool for December 20–25, 2026. Prices are not guaranteed until confirmed on a booking page.</p>
+      </div>
+    </footer>
+  </body>
+</html>

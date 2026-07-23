@@ -1,0 +1,52 @@
+---
+import model from "../data/lodging-model.json";
+const encoded = JSON.stringify(model.comparisonDefaults);
+---
+<div class="card">
+  <h3>All-inclusive vs. hotel vs. villa</h3>
+  <p>{model.warning}</p>
+  <div id="lodging-options" data-defaults={encoded}></div>
+  <div id="lodging-result" class="result" aria-live="polite"></div>
+</div>
+
+<script>
+  import { compareLodgingOptions } from "../lib/lodging-comparison";
+  import { formatMoney } from "../lib/money";
+
+  const host = document.querySelector<HTMLDivElement>("#lodging-options");
+  const result = document.querySelector<HTMLDivElement>("#lodging-result");
+  const defaults = JSON.parse(host?.dataset.defaults ?? "{}");
+  const labels: Record<string, string> = {
+    allInclusive: "All-inclusive",
+    hotel: "Traditional hotel",
+    villa: "Villa or condo"
+  };
+  const categories = ["room", "meals", "drinks", "activities", "transport", "fees"];
+
+  if (host) {
+    host.className = "table-wrap";
+    host.innerHTML = `<table><thead><tr><th>Option</th>${categories.map((c) => `<th>${c}</th>`).join("")}</tr></thead><tbody>${
+      Object.entries(defaults).map(([id, option]) => `<tr><th>${labels[id]}</th>${
+        categories.map((category) => `<td><input aria-label="${labels[id]} ${category}" data-option="${id}" data-category="${category}" type="number" min="0" value="${(option as Record<string, number>)[category]}" style="width:100px"></td>`).join("")
+      }</tr>`).join("")
+    }</tbody></table>`;
+  }
+
+  function render() {
+    if (!host || !result) return;
+    const options: Record<string, Record<string, number>> = {};
+    host.querySelectorAll<HTMLInputElement>("input[data-option]").forEach((input) => {
+      const option = input.dataset.option!;
+      const category = input.dataset.category!;
+      options[option] ??= {};
+      options[option]![category] = Number(input.value);
+    });
+    const comparison = compareLodgingOptions(options as any);
+    result.innerHTML = comparison.map((item, index) =>
+      `<strong>${index + 1}. ${labels[item.id]}: ${formatMoney(item.total)}</strong>`
+    ).join("");
+  }
+
+  host?.addEventListener("input", render);
+  render();
+</script>

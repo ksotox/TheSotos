@@ -1,0 +1,45 @@
+<div class="card">
+  <h3>Flight + hotel bundle comparison</h3>
+  <p>Enter complete checkout totals. The result is withheld until the package's excluded costs are included.</p>
+  <form id="bundle-form" class="form-grid">
+    <div class="field"><label for="bundle-flight">Separate flights for 2</label><input id="bundle-flight" type="number" min="0" value="1800" /></div>
+    <div class="field"><label for="bundle-hotel">Separate hotel checkout total</label><input id="bundle-hotel" type="number" min="0" value="4200" /></div>
+    <div class="field"><label for="bundle-separate-extras">Separate-booking extras</label><input id="bundle-separate-extras" type="number" min="0" value="250" /></div>
+    <div class="field"><label for="bundle-quote">Bundle quote</label><input id="bundle-quote" type="number" min="0" value="5700" /></div>
+    <div class="field"><label for="bundle-excluded">Costs excluded from bundle</label><input id="bundle-excluded" type="number" min="0" value="300" /></div>
+  </form>
+  <div id="bundle-result" class="result" aria-live="polite"></div>
+</div>
+
+<script>
+  import { compareBundle } from "../lib/bundle-comparison";
+  import { formatMoney } from "../lib/money";
+
+  const form = document.querySelector<HTMLFormElement>("#bundle-form");
+  const result = document.querySelector<HTMLDivElement>("#bundle-result");
+
+  function value(id: string): number {
+    return Number((document.querySelector<HTMLInputElement>(id)?.value ?? "0"));
+  }
+
+  function render() {
+    if (!result) return;
+    const comparison = compareBundle({
+      flightTotal: value("#bundle-flight"),
+      hotelCheckoutTotal: value("#bundle-hotel"),
+      separateExtras: value("#bundle-separate-extras"),
+      bundleQuote: value("#bundle-quote"),
+      bundleExcludedCosts: value("#bundle-excluded")
+    });
+    const message =
+      comparison.result === "bundle-lower"
+        ? `The complete bundle is lower by ${formatMoney(comparison.difference)}.`
+        : comparison.result === "separate-lower"
+          ? `Separate booking is lower by ${formatMoney(comparison.difference)}.`
+          : "The totals are effectively equal.";
+    result.innerHTML = `<strong>${message}</strong>Separate: ${formatMoney(comparison.separateTotal)} · Bundle: ${formatMoney(comparison.bundleEffectiveTotal)}. Compare cancellation terms, baggage, room type, transfers and loyalty benefits before choosing.`;
+  }
+
+  form?.addEventListener("input", render);
+  render();
+</script>

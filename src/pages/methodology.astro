@@ -1,0 +1,35 @@
+---
+import GuideLayout from "../layouts/GuideLayout.astro";
+import methodology from "../data/methodology.json";
+---
+<GuideLayout title="Methodology | USVI Honeymoon Planner" description="Data quality, source freshness and recommendation rules." active="methodology">
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Trust and data quality</span>
+      <h1>Every price carries a quality label</h1>
+      <p class="lede">The site must explain whether a number is live, indicative, a dated observation, a planning scenario or user-entered.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid grid-2">
+      {Object.entries(methodology.qualityLabels).map(([id, description]) => (
+        <article class="card">
+          <h3>{id}</h3>
+          <p>{description}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><div><span class="eyebrow">Governance rules</span><h2>Non-negotiable behavior</h2></div></div>
+      <div class="card">
+        <ol>
+          {methodology.rules.map((rule) => <li>{rule}</li>)}
+        </ol>
+      </div>
+    </div>
+  </section>
+</GuideLayout>

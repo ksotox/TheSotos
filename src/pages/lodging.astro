@@ -1,0 +1,59 @@
+---
+import GuideLayout from "../layouts/GuideLayout.astro";
+import LodgingStyleComparison from "../components/LodgingStyleComparison.astro";
+import BundleComparison from "../components/BundleComparison.astro";
+import lodging from "../data/lodging-model.json";
+---
+<GuideLayout title="Lodging and bundles | USVI Honeymoon Planner" description="Compare lodging models and package totals." active="lodging">
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Five nights · Christmas week</span>
+      <h1>Compare the complete stay—not just the room rate</h1>
+      <p class="lede">Taxes, cleaning charges, resort fees, minimum stays, food, drinks, activities and transportation can change which option has the lowest effective cost.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-3">
+        {lodging.planningBands.map((band) => (
+          <article class="card">
+            <h3>{band.label}</h3>
+            <p class="stat-value">${band.nightly[0]}–${band.nightly[1]} / night</p>
+            <p>Approximate five-night all-in planning range: ${band.fiveNightAllIn[0].toLocaleString()}–${band.fiveNightAllIn[1].toLocaleString()}.</p>
+          </article>
+        ))}
+      </div>
+      <div class="notice" style="margin-top:18px">
+        <strong>Minimum-stay rule</strong>
+        Some Christmas inventory requires seven nights. A usable comparison must include the amount actually charged, even when two nights go unused.
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid grid-2">
+      <LodgingStyleComparison />
+      <BundleComparison />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><div><span class="eyebrow">Required comparison fields</span><h2>Package normalization checklist</h2></div></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Field</th><th>Why it matters</th></tr></thead>
+          <tbody>
+            <tr><td>Exact room category</td><td>A bundle can appear cheaper while substituting a smaller or less flexible room.</td></tr>
+            <tr><td>Taxes and property fees</td><td>Compare checkout totals, not headline nightly rates.</td></tr>
+            <tr><td>Baggage and seats</td><td>Bundled basic fares may omit costs included in a separate quote.</td></tr>
+            <tr><td>Meals and drinks</td><td>“All-inclusive” inclusions vary by property and plan.</td></tr>
+            <tr><td>Transfers and ferry timing</td><td>Airport and inter-island logistics can erase apparent package savings.</td></tr>
+            <tr><td>Cancellation terms</td><td>Peak-week nonrefundable terms carry greater financial risk.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</GuideLayout>

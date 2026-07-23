@@ -1,0 +1,9 @@
+{
+  "name": "USVI Honeymoon Planner",
+  "short_name": "USVI Planner",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f5ef",
+  "theme_color": "#123b46",
+  "description": "Interactive planning guide for a December 20–25, 2026 USVI honeymoon."
+}

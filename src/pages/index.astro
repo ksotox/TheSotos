@@ -1,0 +1,66 @@
+---
+import GuideLayout from "../layouts/GuideLayout.astro";
+import TripOverview from "../components/TripOverview.astro";
+import IslandComparison from "../components/IslandComparison.astro";
+import trip from "../data/trip.json";
+---
+<GuideLayout
+  title="USVI Honeymoon Planner"
+  description="Interactive guide for a December 20–25, 2026 U.S. Virgin Islands honeymoon."
+  active="overview"
+>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Interactive planning architecture</span>
+      <h1>A decision-ready USVI honeymoon guide.</h1>
+      <p class="lede">Compare islands, flexible flight dates, lodging models, package totals, transportation choices and complete trip budgets without presenting estimates as guaranteed prices.</p>
+      <div class="button-row">
+        <a class="button" href={`${import.meta.env.BASE_URL}flights/`}>Compare flight dates</a>
+        <a class="button secondary" href={`${import.meta.env.BASE_URL}budget/`}>Open budget calculator</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <TripOverview />
+      <div class="notice" data-tone="info" style="margin-top:18px">
+        <strong>Data discipline</strong>
+        {trip.priceNotice}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Destination comparison</span>
+          <h2>Five areas, compared neutrally</h2>
+        </div>
+        <p>No universal winner is selected. The right area depends on logistics, privacy, beaches, food, activity preferences and total checkout cost.</p>
+      </div>
+      <IslandComparison />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid grid-3">
+      <article class="card">
+        <h3>Flight strategy</h3>
+        <p>Compare a flexible date window, classify each fare relative to the dataset median, and distinguish indicative prices from live bookable itineraries.</p>
+        <a href={`${import.meta.env.BASE_URL}flights/`}>Open flight tools →</a>
+      </article>
+      <article class="card">
+        <h3>Stay strategy</h3>
+        <p>Compare complete all-inclusive, hotel and villa totals, then evaluate a flight-and-hotel package using identical inclusions.</p>
+        <a href={`${import.meta.env.BASE_URL}lodging/`}>Open lodging tools →</a>
+      </article>
+      <article class="card">
+        <h3>Mobility strategy</h3>
+        <p>Estimate taxi and rental costs while accounting for ferry use, excursion days, location and comfort with left-side driving.</p>
+        <a href={`${import.meta.env.BASE_URL}transportation/`}>Open transportation tools →</a>
+      </article>
+    </div>
+  </section>
+</GuideLayout>

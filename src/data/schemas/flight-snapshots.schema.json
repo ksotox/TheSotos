@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Flight snapshots",
+  "type": "object",
+  "required": [
+    "route",
+    "researchDate",
+    "observations",
+    "holidayPlanningBands",
+    "scenarioMatrix"
+  ],
+  "properties": {
+    "route": {
+      "type": "object",
+      "required": [
+        "origin",
+        "destination",
+        "travelers"
+      ],
+      "properties": {
+        "origin": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "destination": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "travelers": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "researchDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "observations": {
+      "type": "array"
+    },
+    "scenarioMatrix": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "departure",
+          "return",
+          "pricePerPerson",
+          "quality"
+        ],
+        "properties": {
+          "departure": {
+            "type": "string",
+            "format": "date"
+          },
+          "return": {
+            "type": "string",
+            "format": "date"
+          },
+          "pricePerPerson": {
+            "type": "number",
+            "minimum": 0
+          },
+          "quality": {
+            "const": "planning-scenario"
+          }
+        }
+      }
+    }
+  }
+}

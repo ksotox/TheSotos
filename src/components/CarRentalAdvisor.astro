@@ -1,0 +1,61 @@
+<div class="card">
+  <h3>Car-rental decision engine</h3>
+  <p>This calculator compares estimated taxi spending with a rental while also considering island practicality and comfort with left-side driving.</p>
+  <form id="car-form" class="form-grid">
+    <div class="field">
+      <label for="car-island">Island</label>
+      <select id="car-island">
+        <option value="st-thomas">St. Thomas</option>
+        <option value="st-john">St. John</option>
+        <option value="st-croix">St. Croix</option>
+        <option value="water-island">Water Island</option>
+      </select>
+    </div>
+    <div class="field"><label for="car-area">Area</label><input id="car-area" value="Red Hook / East End" /></div>
+    <div class="field"><label for="car-taxi-rides">Total taxi rides</label><input id="car-taxi-rides" type="number" min="0" value="10" /></div>
+    <div class="field"><label for="car-taxi-cost">Average taxi cost per ride for party</label><input id="car-taxi-cost" type="number" min="0" value="38" /></div>
+    <div class="field"><label for="car-days">Rental days</label><input id="car-days" type="number" min="0" max="6" value="3" /></div>
+    <div class="field"><label for="car-rate">Daily rental rate</label><input id="car-rate" type="number" min="0" value="115" /></div>
+    <div class="field"><label for="car-fees">Rental taxes, coverage and fuel</label><input id="car-fees" type="number" min="0" value="160" /></div>
+    <div class="field"><label for="car-ferry">Ferry and parking costs</label><input id="car-ferry" type="number" min="0" value="0" /></div>
+    <div class="field"><label for="car-excursions">Independent excursion days</label><input id="car-excursions" type="number" min="0" max="6" value="3" /></div>
+    <label class="field-check"><input id="car-comfort" type="checkbox" checked /> Comfortable driving on the left</label>
+  </form>
+  <div id="car-result" class="result" aria-live="polite"></div>
+</div>
+
+<script>
+  import { adviseCar } from "../lib/car-advisor";
+  import { formatMoney } from "../lib/money";
+
+  const form = document.querySelector<HTMLFormElement>("#car-form");
+  const output = document.querySelector<HTMLDivElement>("#car-result");
+  const num = (id: string) => Number(document.querySelector<HTMLInputElement>(id)?.value ?? 0);
+
+  function render() {
+    if (!output) return;
+    const result = adviseCar({
+      island: (document.querySelector<HTMLSelectElement>("#car-island")?.value ?? "st-thomas") as "st-thomas",
+      area: document.querySelector<HTMLInputElement>("#car-area")?.value ?? "",
+      totalTaxiRides: num("#car-taxi-rides"),
+      taxiCostPerRideForParty: num("#car-taxi-cost"),
+      rentalDays: num("#car-days"),
+      dailyRentalRate: num("#car-rate"),
+      rentalFees: num("#car-fees"),
+      ferryAndParking: num("#car-ferry"),
+      excursionDays: num("#car-excursions"),
+      comfortableDrivingLeft: Boolean(document.querySelector<HTMLInputElement>("#car-comfort")?.checked)
+    });
+
+    const labels = {
+      "car-unnecessary": "A car is probably unnecessary for this plan.",
+      "partial-rental": "A rental for selected excursion days is likely the best balance.",
+      "full-rental": "A full-trip rental may be practical.",
+      "compare-closely": "The decision is close; compare convenience and cancellation terms."
+    };
+    output.innerHTML = `<strong>${labels[result.recommendation]}</strong>Estimated taxis: ${formatMoney(result.taxiTotal)} · Estimated rental: ${formatMoney(result.rentalTotal)}. This is a planning result, not a vendor quote.`;
+  }
+
+  form?.addEventListener("input", render);
+  render();
+</script>

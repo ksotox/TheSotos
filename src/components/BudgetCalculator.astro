@@ -1,0 +1,63 @@
+---
+import budgets from "../data/budgets.json";
+const profiles = JSON.stringify(budgets.profiles);
+---
+<div class="card">
+  <h3>Editable honeymoon budget</h3>
+  <p>Start from a planning profile, then adjust the buffer and replace categories with current checkout totals.</p>
+  <div class="form-grid">
+    <div class="field">
+      <label for="budget-profile">Planning profile</label>
+      <select id="budget-profile">
+        {budgets.profiles.map((profile) => <option value={profile.id}>{profile.label}</option>)}
+      </select>
+    </div>
+    <div class="field">
+      <label for="budget-buffer">Emergency buffer (%)</label>
+      <input id="budget-buffer" type="number" min="0" max="50" value="10" />
+    </div>
+  </div>
+  <div id="budget-fields" data-profiles={profiles}></div>
+  <div id="budget-result" class="result" aria-live="polite"></div>
+</div>
+
+<script>
+  import { applyBuffer } from "../lib/budget-calculator";
+  import { formatMoney } from "../lib/money";
+
+  const profileSelect = document.querySelector<HTMLSelectElement>("#budget-profile");
+  const bufferInput = document.querySelector<HTMLInputElement>("#budget-buffer");
+  const fieldsHost = document.querySelector<HTMLDivElement>("#budget-fields");
+  const result = document.querySelector<HTMLDivElement>("#budget-result");
+  const profiles = JSON.parse(fieldsHost?.dataset.profiles ?? "[]");
+
+  function currentProfile() {
+    return profiles.find((profile: any) => profile.id === profileSelect?.value) ?? profiles[0];
+  }
+
+  function buildFields() {
+    if (!fieldsHost) return;
+    const profile = currentProfile();
+    fieldsHost.className = "form-grid";
+    fieldsHost.style.marginTop = "14px";
+    fieldsHost.innerHTML = Object.entries(profile.categories).map(([category, range]: any) => {
+      const midpoint = Math.round((range[0] + range[1]) / 2);
+      return `<div class="field"><label for="budget-${category}">${category}</label><input id="budget-${category}" data-budget-category="${category}" type="number" min="0" value="${midpoint}"></div>`;
+    }).join("");
+  }
+
+  function render() {
+    if (!fieldsHost || !result) return;
+    const subtotal = [...fieldsHost.querySelectorAll<HTMLInputElement>("[data-budget-category]")]
+      .reduce((sum, input) => sum + Number(input.value), 0);
+    const buffer = Number(bufferInput?.value ?? 0);
+    const total = applyBuffer(subtotal, buffer);
+    result.innerHTML = `<strong>Estimated trip total: ${formatMoney(total)}</strong>Category subtotal: ${formatMoney(subtotal)} · Buffer: ${buffer}%. Replace planning values with current quotes before booking.`;
+  }
+
+  profileSelect?.addEventListener("change", () => { buildFields(); render(); });
+  bufferInput?.addEventListener("input", render);
+  fieldsHost?.addEventListener("input", render);
+  buildFields();
+  render();
+</script>

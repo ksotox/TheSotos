@@ -1,0 +1,52 @@
+---
+interface Point {
+  label: string;
+  value: number;
+}
+interface Props {
+  points: Point[];
+}
+const { points } = Astro.props;
+const chartId = `fare-chart-${Math.random().toString(36).slice(2)}`;
+---
+<div class="card">
+  <canvas id={chartId} data-points={JSON.stringify(points)} aria-label="Fare trend chart" role="img"></canvas>
+</div>
+
+<script>
+  import Chart from "chart.js/auto";
+
+  document.querySelectorAll<HTMLCanvasElement>('canvas[id^="fare-chart-"]').forEach((canvas) => {
+    if (canvas.dataset.rendered === "true") return;
+    const points = JSON.parse(canvas.dataset.points ?? "[]");
+    new Chart(canvas, {
+      type: "line",
+      data: {
+        labels: points.map((point: { label: string }) => point.label),
+        datasets: [{
+          label: "Planning-scenario fare per person",
+          data: points.map((point: { value: number }) => point.value),
+          tension: 0.25,
+          fill: false
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          subtitle: {
+            display: true,
+            text: "UI demonstration only—not live or indicative airfare"
+          }
+        },
+        scales: {
+          y: {
+            ticks: {
+              callback(value) { return `$${value}`; }
+            }
+          }
+        }
+      }
+    });
+    canvas.dataset.rendered = "true";
+  });
+</script>

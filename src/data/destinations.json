@@ -1,0 +1,127 @@
+[
+  {
+    "id": "st-john",
+    "name": "St. John — Cruz Bay and North Shore",
+    "atmosphere": "Quiet, nature-focused and less developed.",
+    "bestFor": [
+      "beaches",
+      "hiking",
+      "snorkeling",
+      "privacy"
+    ],
+    "walkability": "Cruz Bay is moderately walkable; most beaches and residential areas require transportation.",
+    "transportNeed": "High outside Cruz Bay",
+    "airportConvenience": 2,
+    "seclusion": 5,
+    "nature": 5,
+    "foodVariety": 3,
+    "nightlife": 2,
+    "peakCost": 5,
+    "availability": "Limited; holiday minimum stays are common.",
+    "lodgingRange": {
+      "low": 1550,
+      "high": 10000,
+      "basis": "5-night base total before variable fees"
+    }
+  },
+  {
+    "id": "st-thomas-east",
+    "name": "St. Thomas — Red Hook and East End",
+    "atmosphere": "Developed and convenient with beaches, restaurants and ferry access.",
+    "bestFor": [
+      "airport logistics",
+      "excursions",
+      "variety",
+      "St. John day trips"
+    ],
+    "walkability": "Red Hook core is moderately walkable; the East End is dispersed.",
+    "transportNeed": "Medium to high",
+    "airportConvenience": 5,
+    "seclusion": 3,
+    "nature": 4,
+    "foodVariety": 5,
+    "nightlife": 4,
+    "peakCost": 4,
+    "availability": "Broadest inventory, but Christmas-week prices can be high.",
+    "lodgingRange": {
+      "low": 1375,
+      "high": 10000,
+      "basis": "5-night base total before variable fees"
+    }
+  },
+  {
+    "id": "st-croix",
+    "name": "St. Croix — Christiansted, Frederiksted and Beach Areas",
+    "atmosphere": "Larger, slower and more locally oriented.",
+    "bestFor": [
+      "culture",
+      "historic towns",
+      "diving",
+      "culinary experiences"
+    ],
+    "walkability": "Historic towns are moderately walkable; islandwide travel generally requires a car.",
+    "transportNeed": "High",
+    "airportConvenience": 3,
+    "seclusion": 4,
+    "nature": 4,
+    "foodVariety": 4,
+    "nightlife": 3,
+    "peakCost": 3,
+    "availability": "Moderate; requires a separate CMH–STX flight search.",
+    "lodgingRange": {
+      "low": 950,
+      "high": 6000,
+      "basis": "5-night base total before variable fees"
+    }
+  },
+  {
+    "id": "water-island",
+    "name": "Water Island",
+    "atmosphere": "Small, residential and very quiet.",
+    "bestFor": [
+      "privacy",
+      "slow pace",
+      "beach time",
+      "relaxation"
+    ],
+    "walkability": "Limited; hills and the location of the rental matter.",
+    "transportNeed": "Property-dependent plus ferry planning",
+    "airportConvenience": 2,
+    "seclusion": 5,
+    "nature": 4,
+    "foodVariety": 1,
+    "nightlife": 1,
+    "peakCost": 0,
+    "availability": "Very limited; exact-date full quote required.",
+    "lodgingRange": {
+      "low": null,
+      "high": null,
+      "basis": "quote required"
+    }
+  },
+  {
+    "id": "charlotte-amalie",
+    "name": "Charlotte Amalie — St. Thomas",
+    "atmosphere": "Historic harbor district with shopping, dining and transportation access.",
+    "bestFor": [
+      "town access",
+      "harbor views",
+      "shopping",
+      "short airport transfers"
+    ],
+    "walkability": "Historic downtown is the most walkable area in this comparison; beaches still require transportation.",
+    "transportNeed": "Medium",
+    "airportConvenience": 5,
+    "seclusion": 1,
+    "nature": 3,
+    "foodVariety": 5,
+    "nightlife": 4,
+    "peakCost": 4,
+    "availability": "Moderate; use wider St. Thomas holiday ranges.",
+    "lodgingRange": {
+      "low": 1375,
+      "high": 10000,
+      "basis": "5-night base total before variable fees"
+    }
+  }
+]

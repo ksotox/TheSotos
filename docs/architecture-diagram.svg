@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" role="img" aria-labelledby="title desc">
+  <title id="title">USVI Honeymoon Guide architecture</title>
+  <desc id="desc">A layered architecture showing browser UI, static build, data governance, optional Skyscanner APIs and GitHub Pages deployment.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f7f5ef}.box{fill:#fff;stroke:#b9ccc7;stroke-width:2}.head{fill:#123b46}.soft{fill:#d9ecea;stroke:#7fa7a0;stroke-width:2}
+      .warn{fill:#fff1cf;stroke:#c89a42;stroke-width:2}.txt{font-family:Arial,sans-serif;fill:#173038;font-size:18px}.small{font-size:15px;fill:#5a6f75}.white{fill:#fff;font-weight:700}.line{stroke:#587a75;stroke-width:3;marker-end:url(#arrow)}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#587a75"/></marker>
+  </defs>
+  <rect class="bg" width="1280" height="760"/>
+  <rect class="head" x="60" y="40" rx="18" width="1160" height="70"/>
+  <text class="txt white" x="640" y="83" text-anchor="middle">USVI Honeymoon Interactive Guide — Static-First Architecture</text>
+
+  <rect class="soft" x="70" y="160" rx="18" width="300" height="480"/>
+  <text class="txt" x="220" y="198" text-anchor="middle" font-weight="700">Traveler Browser</text>
+  <rect class="box" x="100" y="230" rx="12" width="240" height="65"/><text class="txt" x="220" y="270" text-anchor="middle">Astro Pages</text>
+  <rect class="box" x="100" y="320" rx="12" width="240" height="65"/><text class="txt" x="220" y="360" text-anchor="middle">Flight + Trend UI</text>
+  <rect class="box" x="100" y="410" rx="12" width="240" height="65"/><text class="txt" x="220" y="450" text-anchor="middle">Budget / Bundle / Car</text>
+  <rect class="box" x="100" y="500" rx="12" width="240" height="65"/><text class="txt" x="220" y="540" text-anchor="middle">Local Preferences</text>
+
+  <rect class="soft" x="470" y="160" rx="18" width="330" height="480"/>
+  <text class="txt" x="635" y="198" text-anchor="middle" font-weight="700">Versioned Static Build</text>
+  <rect class="box" x="510" y="230" rx="12" width="250" height="65"/><text class="txt" x="635" y="270" text-anchor="middle">JSON Snapshots + Schemas</text>
+  <rect class="box" x="510" y="320" rx="12" width="250" height="65"/><text class="txt" x="635" y="360" text-anchor="middle">Pure TypeScript Logic</text>
+  <rect class="box" x="510" y="410" rx="12" width="250" height="65"/><text class="txt" x="635" y="450" text-anchor="middle">Vitest + Astro Check</text>
+  <rect class="box" x="510" y="500" rx="12" width="250" height="65"/><text class="txt" x="635" y="540" text-anchor="middle">GitHub Pages Artifact</text>
+
+  <rect class="warn" x="900" y="160" rx="18" width="310" height="480"/>
+  <text class="txt" x="1055" y="198" text-anchor="middle" font-weight="700">Controlled Data Refresh</text>
+  <rect class="box" x="935" y="230" rx="12" width="240" height="65"/><text class="txt" x="1055" y="258" text-anchor="middle">GitHub Actions Secret</text><text class="small" x="1055" y="280" text-anchor="middle">Never sent to browser</text>
+  <rect class="box" x="935" y="320" rx="12" width="240" height="65"/><text class="txt" x="1055" y="360" text-anchor="middle">Skyscanner API</text>
+  <rect class="box" x="935" y="410" rx="12" width="240" height="65"/><text class="txt" x="1055" y="438" text-anchor="middle">Normalize + Validate</text><text class="small" x="1055" y="460" text-anchor="middle">Quality label + timestamp</text>
+  <rect class="box" x="935" y="500" rx="12" width="240" height="65"/><text class="txt" x="1055" y="540" text-anchor="middle">Human Review Gate</text>
+
+  <line class="line" x1="470" y1="400" x2="370" y2="400"/>
+  <line class="line" x1="800" y1="400" x2="900" y2="400"/>
+  <line class="line" x1="1055" y1="565" x2="760" y2="565"/>
+  <text class="small" x="640" y="700" text-anchor="middle">Only reviewed, timestamped, public-safe data enters the GitHub Pages build.</text>
+</svg>
