@@ -6,12 +6,17 @@ import FareTrendChart from "../components/FareTrendChart.astro";
 import SourceFreshness from "../components/SourceFreshness.astro";
 import flightData from "../data/flight-snapshots.json";
 import trip from "../data/trip.json";
+import type { FarePoint } from "../lib/types";
+import { scenarioMatrix } from "../lib/data";
 import { buildSkyscannerSearchUrl, buildGoogleFlightsUrl } from "../lib/skyscanner-links";
 
 const requestedSkyscanner = buildSkyscannerSearchUrl("CMH", "STT", trip.checkIn, trip.checkOut, trip.travelers);
 const requestedGoogle = buildGoogleFlightsUrl("CMH", "STT", trip.checkIn, trip.checkOut);
-const requestedReturnPoints = flightData.scenarioMatrix
-  .filter((point) => point.departure === trip.checkIn)
+const requestedReturnPoints = scenarioMatrix
+  .filter(
+    (point): point is FarePoint & { pricePerPerson: number } =>
+      point.departure === trip.checkIn && point.pricePerPerson !== null
+  )
   .sort((a, b) => a.return.localeCompare(b.return))
   .map((point) => ({
     label: new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" }).format(new Date(`${point.return}T12:00:00`)),
@@ -61,7 +66,7 @@ const requestedReturnPoints = flightData.scenarioMatrix
         <div><span class="eyebrow">Flexible-date engine</span><h2>Cheap vs. expensive date combinations</h2></div>
         <SourceFreshness date="UI demo" quality="scenario" label="Scenario data" />
       </div>
-      <FlightDateGrid points={flightData.scenarioMatrix} travelers={trip.travelers} />
+      <FlightDateGrid points={scenarioMatrix} travelers={trip.travelers} />
     </div>
   </section>
 

@@ -1,0 +1,39 @@
+name: Refresh flight-price source data
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 11 * * 2"
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    env:
+      SKYSCANNER_API_KEY: ${{ secrets.SKYSCANNER_API_KEY }}
+      SKYSCANNER_MARKET: US
+      SKYSCANNER_LOCALE: en-US
+      SKYSCANNER_CURRENCY: USD
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Retrieve indicative source response
+        run: npm run refresh:flights
+
+      - name: Explain non-publishing behavior
+        run: |
+          echo "Raw provider responses are intentionally ignored by Git."
+          echo "A reviewed normalizer must promote validated values into flight-snapshots.json."

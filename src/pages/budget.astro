@@ -1,7 +1,7 @@
 ---
 import GuideLayout from "../layouts/GuideLayout.astro";
 import BudgetCalculator from "../components/BudgetCalculator.astro";
-import budgets from "../data/budgets.json";
+import { budgetProfiles } from "../lib/data";
 ---
 <GuideLayout title="Budget | USVI Honeymoon Planner" description="Editable budget ranges for two travelers." active="budget">
   <section class="hero">
@@ -20,7 +20,7 @@ import budgets from "../data/budgets.json";
     <div class="container">
       <div class="section-head"><div><span class="eyebrow">Baseline ranges</span><h2>Published planning profiles</h2></div></div>
       <div class="grid grid-3">
-        {budgets.profiles.map((profile) => (
+        {budgetProfiles.map((profile) => (
           <article class="card">
             <h3>{profile.label}</h3>
             <p class="stat-value">${profile.total[0].toLocaleString()}–${profile.total[1].toLocaleString()}</p>
