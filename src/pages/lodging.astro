@@ -2,7 +2,7 @@
 import GuideLayout from "../layouts/GuideLayout.astro";
 import LodgingStyleComparison from "../components/LodgingStyleComparison.astro";
 import BundleComparison from "../components/BundleComparison.astro";
-import lodging from "../data/lodging-model.json";
+import { lodgingBands } from "../lib/data";
 ---
 <GuideLayout title="Lodging and bundles | USVI Honeymoon Planner" description="Compare lodging models and package totals." active="lodging">
   <section class="hero">
@@ -16,7 +16,7 @@ import lodging from "../data/lodging-model.json";
   <section class="section">
     <div class="container">
       <div class="grid grid-3">
-        {lodging.planningBands.map((band) => (
+        {lodgingBands.map((band) => (
           <article class="card">
             <h3>{band.label}</h3>
             <p class="stat-value">${band.nightly[0]}–${band.nightly[1]} / night</p>
